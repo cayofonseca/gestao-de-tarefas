@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { TarefaModule } from './infrastructure/ioc/tarefa.module';
 
-@Module({})
+@Module({
+  imports: [TarefaModule],
+})
 export class AppModule {}
