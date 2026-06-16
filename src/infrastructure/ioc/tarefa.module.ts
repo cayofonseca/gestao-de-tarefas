@@ -1,0 +1,25 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { TarefaTypeOrmEntity } from '../adapters/outbound/database/typeorm/entities/tarefa.typeorm-entity';
+import { TarefaController } from '../adapters/entrypoints/tarefa.controller';
+import { TarefaTypeOrmRepository } from '../adapters/outbound/database/typeorm/repositories/tarefa.typeorm-repository';
+import { EnviarTarefaParaRevisaoUseCase } from '../../application/use-cases/enviar-tarefa-para-revisao.use-case';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([TarefaTypeOrmEntity])],
+  controllers: [TarefaController],
+  providers: [
+    {
+      provide: 'TarefaRepositoryInterface',
+      useClass: TarefaTypeOrmRepository,
+    },
+    {
+      provide: EnviarTarefaParaRevisaoUseCase,
+      useFactory: (repo: TarefaTypeOrmRepository) => {
+        return new EnviarTarefaParaRevisaoUseCase(repo);
+      },
+      inject: ['TarefaRepositoryInterface'],
+    },
+  ],
+})
+export class TarefaModule {}
