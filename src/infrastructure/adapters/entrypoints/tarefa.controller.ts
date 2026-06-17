@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Param,
@@ -11,12 +12,14 @@ import {
 import { EnviarTarefaParaRevisaoUseCase } from '../../../application/use-cases/enviar-tarefa-para-revisao.use-case';
 import { CriarTarefaDto } from './criar-tarefa.dto';
 import { CriarTarefaUseCase } from '../../../application/use-cases/criar-tarefa.use-case';
+import { ListarTarefasUseCase } from '../../../application/use-cases/listar-tarefas.use-case';
 
 @Controller('tarefas')
 export class TarefaController {
   constructor(
     private readonly enviarTarefaService: EnviarTarefaParaRevisaoUseCase,
     private readonly criarTarefaService: CriarTarefaUseCase,
+    private readonly listarTarefaService: ListarTarefasUseCase,
   ) {}
 
   @Patch(':id/revisao')
@@ -28,5 +31,10 @@ export class TarefaController {
   @Post()
   public async criar(@Body() dto: CriarTarefaDto) {
     return this.criarTarefaService.executar(dto);
+  }
+
+  @Get()
+  public async listar() {
+    return this.listarTarefaService.executar();
   }
 }

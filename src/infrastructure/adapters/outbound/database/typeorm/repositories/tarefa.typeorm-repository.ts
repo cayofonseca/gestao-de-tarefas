@@ -40,4 +40,17 @@ export class TarefaTypeOrmRepository implements TarefaRepositoryInterface {
 
     await this.ormRepository.save(dataModel);
   }
+
+  async listarTodas(): Promise<Tarefa[]> {
+    const databaseModels = await this.ormRepository.find();
+
+    return databaseModels.map((ormEntity) => {
+      return new Tarefa(
+        ormEntity.id,
+        ormEntity.titulo,
+        ormEntity.descricao,
+        ormEntity.status as StatusTarefa,
+      );
+    });
+  }
 }
