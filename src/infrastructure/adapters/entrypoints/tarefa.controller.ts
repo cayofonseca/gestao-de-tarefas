@@ -13,6 +13,7 @@ import { EnviarTarefaParaRevisaoUseCase } from '../../../application/use-cases/e
 import { CriarTarefaDto } from './criar-tarefa.dto';
 import { CriarTarefaUseCase } from '../../../application/use-cases/criar-tarefa.use-case';
 import { ListarTarefasUseCase } from '../../../application/use-cases/listar-tarefas.use-case';
+import { ConcluirTarefaUseCase } from '../../../application/use-cases/concluir-tarefa.use-case';
 
 @Controller('tarefas')
 export class TarefaController {
@@ -20,6 +21,7 @@ export class TarefaController {
     private readonly enviarTarefaService: EnviarTarefaParaRevisaoUseCase,
     private readonly criarTarefaService: CriarTarefaUseCase,
     private readonly listarTarefaService: ListarTarefasUseCase,
+    private readonly concluirTarefaService: ConcluirTarefaUseCase,
   ) {}
 
   @Patch(':id/revisao')
@@ -36,5 +38,11 @@ export class TarefaController {
   @Get()
   public async listar() {
     return this.listarTarefaService.executar();
+  }
+
+  @Patch(':id/conclusao')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  public async concluir(@Param('id') id: string) {
+    return this.concluirTarefaService.executar(id);
   }
 }

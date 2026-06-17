@@ -6,6 +6,7 @@ import { TarefaTypeOrmRepository } from '../adapters/outbound/database/typeorm/r
 import { EnviarTarefaParaRevisaoUseCase } from '../../application/use-cases/enviar-tarefa-para-revisao.use-case';
 import { CriarTarefaUseCase } from '../../application/use-cases/criar-tarefa.use-case';
 import { ListarTarefasUseCase } from '../../application/use-cases/listar-tarefas.use-case';
+import { ConcluirTarefaUseCase } from '../../application/use-cases/concluir-tarefa.use-case';
 
 @Module({
   imports: [TypeOrmModule.forFeature([TarefaTypeOrmEntity])],
@@ -33,6 +34,13 @@ import { ListarTarefasUseCase } from '../../application/use-cases/listar-tarefas
       provide: ListarTarefasUseCase,
       useFactory: (repo: TarefaTypeOrmRepository) => {
         return new ListarTarefasUseCase(repo);
+      },
+      inject: ['TarefaRepositoryInterface'],
+    },
+    {
+      provide: ConcluirTarefaUseCase,
+      useFactory: (repo: TarefaTypeOrmRepository) => {
+        return new ConcluirTarefaUseCase(repo);
       },
       inject: ['TarefaRepositoryInterface'],
     },
