@@ -2,7 +2,7 @@ import { IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CriarTarefaDto {
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: 'O título é obrigatório' })
   titulo: string;
 
   @IsOptional()
