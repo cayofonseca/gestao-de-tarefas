@@ -4,6 +4,7 @@ import { TarefaModule } from '../src/infrastructure/ioc/tarefa.module';
 import request from 'supertest';
 import { TarefaTypeOrmEntity } from '../src/infrastructure/adapters/outbound/database/typeorm/entities/tarefa.typeorm-entity';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { GlobalExceptionFilter } from '../src/infrastructure/framework/filters/global-exception.filter';
 
 describe('Tarefa E2E', () => {
   let app: INestApplication;
@@ -23,6 +24,7 @@ describe('Tarefa E2E', () => {
 
     app = module.createNestApplication();
     app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
+    app.useGlobalFilters(new GlobalExceptionFilter());
     await app.init();
   });
 
