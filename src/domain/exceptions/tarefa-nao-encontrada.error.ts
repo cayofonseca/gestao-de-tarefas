@@ -1,6 +1,7 @@
-export class TarefaNaoEncontradaError extends Error {
+import { DomainError } from './domain.error';
+
+export class TarefaNaoEncontrada extends Error {
   constructor(id: string) {
-    super(`A tarefa com o ID ${id} não foi encontrada`);
-    this.name = 'TarefaNaoEncontradaError';
+    super(`A tarefa com o ID ${id} não foi encontrada.`);
   }
 }
