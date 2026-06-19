@@ -1,4 +1,4 @@
-import { TarefaNaoEncontradaError } from '../../domain/exceptions/tarefa-nao-encontrada.error';
+import { TarefaNaoEncontrada } from '../../domain/exceptions/tarefa-nao-encontrada.error';
 import type { TarefaRepositoryInterface } from '../../domain/ports/tarefa-repository.interface';
 
 export class EnviarTarefaParaRevisaoUseCase {
@@ -8,7 +8,7 @@ export class EnviarTarefaParaRevisaoUseCase {
     const tarefa = await this.tarefaRepository.buscarPorId(id);
 
     if (!tarefa) {
-      throw new TarefaNaoEncontradaError(id);
+      throw new TarefaNaoEncontrada(id);
     }
 
     tarefa.enviarParaRevisao();
