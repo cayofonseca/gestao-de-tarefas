@@ -3,6 +3,7 @@ import { TarefaModule } from './infrastructure/ioc/tarefa.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AuthModule } from './infrastructure/ioc/auth.module';
+import { UsuarioModule } from './infrastructure/ioc/usuario.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { AuthModule } from './infrastructure/ioc/auth.module';
     }),
     TarefaModule,
     AuthModule,
+    UsuarioModule,
   ],
 })
 export class AppModule {}

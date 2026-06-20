@@ -1,5 +1,6 @@
-import { Column, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
+@Entity('users')
 export class UsuarioTypeOrmEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
