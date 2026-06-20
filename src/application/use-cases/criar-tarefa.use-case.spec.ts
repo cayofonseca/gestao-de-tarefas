@@ -16,8 +16,8 @@ describe('CriarTarefaUseCase', () => {
 
     const result = await useCase.executar({ titulo: 'Teste' });
 
-    expect(result.titulo).toBe('Teste');
-    expect(result.id).toBeDefined();
+    expect(result.getTitulo).toBe('Teste');
+    expect(result.getId).toBeDefined();
     expect(result.getStatus()).toBe('A_FAZER');
     expect(mockRepository.salvar).toHaveBeenCalledTimes(1);
   });

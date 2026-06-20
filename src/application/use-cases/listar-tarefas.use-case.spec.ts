@@ -28,10 +28,10 @@ describe('ListarTarefasUseCase', () => {
 
     const resultado = await useCase.executar();
 
-    expect(resultado[0].id).toBe('123');
-    expect(resultado[0].titulo).toBe('Teste 1');
-    expect(resultado[1].id).toBe('1234');
-    expect(resultado[1].titulo).toBe('Teste 2');
+    expect(resultado[0].getId).toBe('123');
+    expect(resultado[0].getTitulo).toBe('Teste 1');
+    expect(resultado[1].getId).toBe('1234');
+    expect(resultado[1].getTitulo).toBe('Teste 2');
     expect(mockRepository.listarTodas).toHaveBeenCalledTimes(1);
   });
 });

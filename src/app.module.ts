@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TarefaModule } from './infrastructure/ioc/tarefa.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AuthModule } from './infrastructure/ioc/auth.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       },
     }),
     TarefaModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

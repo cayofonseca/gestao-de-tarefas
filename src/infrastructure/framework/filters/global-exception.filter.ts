@@ -7,12 +7,12 @@ import {
 } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { DomainError } from '../../../domain/exceptions/domain.error';
-import { TarefaNaoEncontrada } from '../../../domain/exceptions/tarefa-nao-encontrada.error';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
   private readonly errorStatusMap: Record<string, HttpStatus> = {
     TarefaNaoEncontrada: HttpStatus.NOT_FOUND,
+    CredenciaisInválidas: HttpStatus.UNAUTHORIZED,
   };
   catch(exception: any, host: ArgumentsHost) {
     const ctx = host.switchToHttp();

@@ -7,9 +7,9 @@ export enum StatusTarefa {
 
 export class Tarefa {
   constructor(
-    public readonly id: string,
-    public readonly titulo: string,
-    public readonly descricao: string,
+    private readonly id: string,
+    private readonly titulo: string,
+    private readonly descricao: string,
     private status: StatusTarefa = StatusTarefa.A_FAZER,
   ) {}
 
@@ -41,5 +41,17 @@ export class Tarefa {
 
   public getStatus(): StatusTarefa {
     return this.status;
+  }
+
+  public getTitulo() {
+    return this.titulo;
+  }
+
+  public getId() {
+    return this.id;
+  }
+
+  public getDescricao() {
+    return this.descricao;
   }
 }

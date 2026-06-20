@@ -32,9 +32,8 @@ export class TarefaTypeOrmRepository implements TarefaRepositoryInterface {
 
   async salvar(tarefa: Tarefa): Promise<void> {
     const dataModel = {
-      id: tarefa.id,
-      titulo: tarefa.titulo,
-      descricao: tarefa.descricao,
+      id: tarefa.getId(),
+      titulo: tarefa.getTitulo(),
       status: tarefa.getStatus(),
     };
 
