@@ -10,4 +10,7 @@ export class UsuarioTypeOrmEntity {
 
   @Column({ type: 'varchar', nullable: false })
   senha: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  refreshToken: string;
 }

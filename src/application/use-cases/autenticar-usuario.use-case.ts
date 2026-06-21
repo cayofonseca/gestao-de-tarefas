@@ -15,33 +15,46 @@ export class AutenticarUsuarioUseCase {
     private readonly tokenProvider: ITokenProvider,
   ) {}
 
-  async executar(email: string, senhaPlana: string): Promise<string> {
-    try {
-      const user = await this.usuarioRepository.buscarPorEmail(email);
+  async executar(
+    email: string,
+    senhaPlana: string,
+  ): Promise<{ access_token: string; refreshToken: string }> {
+    const user = await this.usuarioRepository.buscarPorEmail(email);
 
-      if (!user) {
-        throw new CredenciaisInvalidasError();
-      }
-
-      const senhaDoUsuario = user.getSenha();
-      const isPasswordMatch = await this.hashProvider.comparar(
-        senhaPlana,
-        senhaDoUsuario,
-      );
-      if (!isPasswordMatch) {
-        throw new CredenciaisInvalidasError();
-      }
-
-      const token = await this.tokenProvider.gerarToken(
-        user.getId(),
-        user.getEmail(),
-        'User',
-      );
-
-      return token;
-    } catch (error) {
-      console.error('BOMBA:', error);
-      throw error;
+    if (!user) {
+      throw new CredenciaisInvalidasError();
     }
+
+    const senhaDoUsuario = user.getSenha();
+    const isPasswordMatch = await this.hashProvider.comparar(
+      senhaPlana,
+      senhaDoUsuario,
+    );
+    if (!isPasswordMatch) {
+      throw new CredenciaisInvalidasError();
+    }
+
+    const accessToken = await this.tokenProvider.gerarToken(
+      user.getId(),
+      user.getEmail(),
+      'User',
+    );
+
+    const refreshToken = await this.tokenProvider.gerarRefreshToken(
+      user.getId(),
+      user.getEmail(),
+      'User',
+    );
+
+    const hashRefreshToken = await this.hashProvider.gerarSenha(refreshToken);
+
+    user.setRefreshTokenHash(hashRefreshToken);
+
+    await this.usuarioRepository.salvar(user);
+
+    return {
+      access_token: accessToken,
+      refreshToken: refreshToken,
+    };
   }
 }
