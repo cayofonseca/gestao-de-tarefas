@@ -26,28 +26,34 @@ export class TarefaTypeOrmRepository implements TarefaRepositoryInterface {
       databaseModel.id,
       databaseModel.titulo,
       databaseModel.descricao,
+      databaseModel.usuarioId,
       databaseModel.status as StatusTarefa,
     );
   }
 
   async salvar(tarefa: Tarefa): Promise<void> {
-    const dataModel = {
+    const dataModel = this.ormRepository.create({
       id: tarefa.getId(),
       titulo: tarefa.getTitulo(),
+      descricao: tarefa.getDescricao(),
       status: tarefa.getStatus(),
-    };
+      usuarioId: tarefa.getUsuarioId(),
+    });
 
     await this.ormRepository.save(dataModel);
   }
 
-  async listarTodas(): Promise<Tarefa[]> {
-    const databaseModels = await this.ormRepository.find();
+  async listarPorUsuarioId(usuarioId: string): Promise<Tarefa[]> {
+    const databaseModels = await this.ormRepository.find({
+      where: { usuarioId },
+    });
 
     return databaseModels.map((ormEntity) => {
       return new Tarefa(
         ormEntity.id,
         ormEntity.titulo,
         ormEntity.descricao,
+        ormEntity.usuarioId,
         ormEntity.status as StatusTarefa,
       );
     });

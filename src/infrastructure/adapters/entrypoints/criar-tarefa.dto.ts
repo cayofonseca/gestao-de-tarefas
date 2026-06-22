@@ -8,4 +8,8 @@ export class CriarTarefaDto {
   @IsOptional()
   @IsString()
   descricao?: string;
+
+  @IsString()
+  @IsNotEmpty({ message: 'O ID do usuário é obrigatório' })
+  usuarioId: string;
 }

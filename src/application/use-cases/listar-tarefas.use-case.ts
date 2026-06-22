@@ -4,8 +4,8 @@ import { TarefaRepositoryInterface } from '../../domain/ports/tarefa-repository.
 export class ListarTarefasUseCase {
   constructor(private readonly tarefaRepository: TarefaRepositoryInterface) {}
 
-  async executar(): Promise<Tarefa[]> {
-    const tarefas = await this.tarefaRepository.listarTodas();
+  async executar(usuarioId: string): Promise<Tarefa[]> {
+    const tarefas = await this.tarefaRepository.listarPorUsuarioId(usuarioId);
 
     return tarefas;
   }

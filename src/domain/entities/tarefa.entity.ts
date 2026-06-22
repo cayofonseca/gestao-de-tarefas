@@ -10,6 +10,7 @@ export class Tarefa {
     private readonly id: string,
     private readonly titulo: string,
     private readonly descricao: string,
+    private readonly usuarioId: string,
     private status: StatusTarefa = StatusTarefa.A_FAZER,
   ) {}
 
@@ -53,5 +54,9 @@ export class Tarefa {
 
   public getDescricao() {
     return this.descricao;
+  }
+
+  public getUsuarioId() {
+    return this.usuarioId;
   }
 }

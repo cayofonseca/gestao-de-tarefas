@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import { TarefaTypeOrmEntity } from './tarefa.typeorm-entity';
 
 @Entity('users')
 export class UsuarioTypeOrmEntity {
@@ -13,4 +14,7 @@ export class UsuarioTypeOrmEntity {
 
   @Column({ type: 'varchar', nullable: true })
   refreshToken: string;
+
+  @OneToMany(() => TarefaTypeOrmEntity, (tarefa) => tarefa.usuario)
+  tarefas: TarefaTypeOrmEntity[];
 }
